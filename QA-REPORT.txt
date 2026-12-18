@@ -1,0 +1,32 @@
+ELEGANCE BARBER SHOP — V10 QA REPORT
+
+Automated checks completed against the packaged V10 HTML and assets.
+
+PASSED
+- JavaScript syntax check (node --check): passed.
+- CSS parser check (tinycss2): 0 parse errors.
+- ZIP integrity check: passed.
+- Desktop image route requested and loaded: 1672 x 941.
+- Mobile image route requested and loaded: 800 x 1000.
+- Desktop navigation: Home, Services, Booking, Contacts all switch to the correct visible page.
+- Mobile bottom navigation: Home, Services, Booking, Contacts all switch to the correct visible page.
+- Inactive pages are hidden after each navigation change.
+- Service selection updates the total correctly.
+- Selected service appears in the booking summary.
+- RU/KK/EN language selector updates page text.
+- No JavaScript page errors or browser console errors in Chromium checks.
+- No horizontal overflow measured at desktop 1440px and mobile 390px.
+- Mobile bottom nav hidden on desktop and visible on mobile.
+- Intro animation name and duration verified in computed styles; finished opacity reaches 1.
+
+DEVICE COVERAGE
+- Chromium desktop viewport: 1440 x 900.
+- Chromium tablet viewport: 820 x 1180.
+- Chromium phone viewport: 390 x 844.
+- Chromium phone viewport: 360 x 800.
+
+LIMITATION
+These are automated browser viewport simulations, not physical-device tests. The finished site should still be opened on a real iPhone Safari and Android Chrome after deployment.
+
+IMPORTANT
+Keep index.html and the assets folder together in the repository root. Do not upload index.html alone.

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11100e"><meta name="description" content="ELEGANCE BARBER SHOP — мужские стрижки, оформление бороды и уход в Астане."><title>ELEGANCE — Barber Shop</title>
+<style>
+:root{--bg:#100f0d;--surface:#191714;--surface2:#211d18;--text:#f5eee6;--muted:#b9aca1;--gold:#c69c72;--gold2:#e4c6a5;--line:#51402f;--line-soft:#ffffff18}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;overscroll-behavior-x:none}
+body{margin:0;min-width:320px;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5;overflow-x:hidden;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,a,select{font:inherit;touch-action:manipulation}button{cursor:pointer}a{text-decoration:none;color:inherit}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.shell{width:min(1200px,calc(100% - 48px));margin-inline:auto}
+
+/* Core layout rules restored: these control actual page switching and hero positioning. */
+.page{display:none;min-height:calc(100vh - 160px);min-height:calc(100svh - 160px);animation:pageReveal .42s cubic-bezier(.2,.72,.25,1) both}
+.page.active{display:block}
+@keyframes pageReveal{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.hero{position:relative;isolation:isolate;display:flex;align-items:stretch;justify-content:center;min-height:clamp(680px,calc(100svh - 82px),900px);overflow:hidden;border-radius:0 0 22px 22px;background:#100f0d}
+.hero-picture{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;pointer-events:none}
+header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);background:rgba(16,15,13,.90);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line-soft)}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font:26px Georgia,serif;letter-spacing:.16em;color:#e7c9a9;white-space:nowrap;transition:color .2s}
+.logo:hover{color:#fff}.logo small{display:block;text-align:center;font:9px Arial,sans-serif;letter-spacing:.48em;color:#b9a28c;margin-top:4px}
+.navlinks{display:flex;align-items:center;gap:4px;padding:5px;background:#201c18;border:1px solid var(--line-soft);border-radius:40px}
+.navlinks button{border:0;background:transparent;color:#c8bdb3;min-height:44px;padding:10px 17px;border-radius:30px;font-size:13px;transition:background .2s,color .2s,transform .2s}
+.navlinks button:hover{color:#fff;background:#ffffff0b}.navlinks button.active{background:#49392c;color:#f9ebdd;box-shadow:inset 0 0 0 1px #c69c7230}
+.navright{display:flex;align-items:center;gap:10px}.lang{background:#211d18;color:#eee;border:1px solid #71583f;border-radius:24px;min-height:44px;padding:9px 12px;cursor:pointer}
+.mobile-nav{display:none}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:13px 22px;border-radius:999px;background:linear-gradient(135deg,#f7f0e8,#dfc4a6);color:#19130e;border:1px solid #f1dfca;font-weight:700;font-size:14px;letter-spacing:.005em;box-shadow:0 8px 22px #0003;transition:transform .22s,box-shadow .22s,background .22s,border-color .22s}
+.btn:active{transform:scale(.985)}
+@media(hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-3px);box-shadow:0 13px 28px #0006;background:linear-gradient(135deg,#fff7ed,#e8c8a4)}}
+.btn.dark{background:rgba(29,25,21,.78);color:#f5eee7;border-color:#806143;box-shadow:inset 0 1px #ffffff0c,0 8px 22px #0002}.btn.dark:hover{background:#3a2b20;border-color:#c69c72}
+.btn.gold{background:linear-gradient(135deg,#d5b18a,#b8875c);border-color:#d5b18a;color:#17110c}
+@keyframes eleganceRiseIn{from{opacity:0;transform:translate3d(0,24px,0) scale(.985);filter:blur(3px)}to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+@keyframes eleganceImageIn{from{opacity:.22;transform:scale(1.035)}to{opacity:.94;transform:scale(1)}}
+/* Intro sequence: visible on first load and replayed when returning to Home. */
+.intro-play .nav .logo{animation:eleganceRiseIn .62s cubic-bezier(.2,.72,.25,1) .02s both}
+.intro-play .navlinks button{animation:eleganceRiseIn .58s cubic-bezier(.2,.72,.25,1) both}
+.intro-play .navlinks button:nth-child(1){animation-delay:.10s}.intro-play .navlinks button:nth-child(2){animation-delay:.17s}.intro-play .navlinks button:nth-child(3){animation-delay:.24s}.intro-play .navlinks button:nth-child(4){animation-delay:.31s}
+.intro-play .navright .lang{animation:eleganceRiseIn .58s cubic-bezier(.2,.72,.25,1) .28s both}
+.intro-play .navright .booktop{animation:eleganceRiseIn .62s cubic-bezier(.2,.72,.25,1) .36s both}
+.intro-play .hero .kicker{animation:eleganceRiseIn .68s cubic-bezier(.2,.72,.25,1) .12s both}
+.intro-play .hero h1{animation:eleganceRiseIn .78s cubic-bezier(.2,.72,.25,1) .22s both}
+.intro-play .hero-content>p{animation:eleganceRiseIn .72s cubic-bezier(.2,.72,.25,1) .34s both}
+.intro-play .hero-actions .btn:nth-child(1){animation:eleganceRiseIn .66s cubic-bezier(.2,.72,.25,1) .46s both}
+.intro-play .hero-actions .btn:nth-child(2){animation:eleganceRiseIn .66s cubic-bezier(.2,.72,.25,1) .56s both}
+.intro-play .home-point:nth-child(1){animation:eleganceRiseIn .64s cubic-bezier(.2,.72,.25,1) .62s both}
+.intro-play .home-point:nth-child(2){animation:eleganceRiseIn .64s cubic-bezier(.2,.72,.25,1) .72s both}
+.intro-play .home-point:nth-child(3){animation:eleganceRiseIn .64s cubic-bezier(.2,.72,.25,1) .82s both}
+.intro-play .hero-bg-img{animation:eleganceImageIn 1.35s ease-out .06s both}
+.intro-play .mobile-nav button{animation:eleganceRiseIn .58s cubic-bezier(.2,.72,.25,1) both}
+.intro-play .mobile-nav button:nth-child(1){animation-delay:.16s}.intro-play .mobile-nav button:nth-child(2){animation-delay:.23s}.intro-play .mobile-nav button:nth-child(3){animation-delay:.30s}.intro-play .mobile-nav button:nth-child(4){animation-delay:.37s}
+.hero-backdrop{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#100f0d}
+.hero-picture .hero-bg-img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center 52%;opacity:.94;filter:brightness(.98) saturate(.78) contrast(1.08);transform:scale(1.015)}
+.hero-backdrop:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#100f0d 0%,rgba(16,15,13,.82) 12%,rgba(16,15,13,.34) 29%,rgba(16,15,13,.18) 48%,rgba(16,15,13,.40) 72%,#100f0d 100%),linear-gradient(90deg,rgba(16,15,13,.48) 0%,rgba(16,15,13,.10) 34%,rgba(16,15,13,.12) 66%,rgba(16,15,13,.40) 100%)}
+.hero>.shell{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding-top:clamp(58px,8vh,94px);padding-bottom:34px}
+.hero-content{position:relative;z-index:2;max-width:900px;margin:0 auto;text-align:center;padding:4px 20px 0}
+.kicker{font-size:11px;font-weight:750;letter-spacing:.29em;color:#d5b18a;text-transform:uppercase}
+.hero h1{font:clamp(46px,7vw,86px)/1.02 Georgia,"Times New Roman",serif;letter-spacing:-.035em;margin:22px 0 18px;color:#f4e7d9;text-shadow:0 5px 35px #0008}
+.hero p{max-width:660px;margin:0 auto 30px;color:#e0d3c7;font-size:16px;line-height:1.8;text-shadow:0 2px 18px #000}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.home-points{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:26px 0 4px}
+.home-point{display:flex;align-items:center;gap:13px;padding:17px 18px;border:1px solid #ffffff12;border-radius:15px;background:linear-gradient(135deg,#211c17,#171512);color:#e9d7c5}
+.home-point-icon{width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:grid;place-items:center;background:#c19a7220;color:#d9b68f;font-size:18px}
+.home-point strong{display:block;font-size:13px}.home-point span:last-child{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.content{padding:72px 0 90px}.heading{margin-bottom:32px}.heading .kicker{display:block}.heading h1{font:clamp(38px,5vw,58px)/1.08 Georgia,serif;color:#ead5bf;margin:12px 0}.heading p{color:var(--muted);max-width:650px;line-height:1.7;margin:0}
+.services-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.service{display:flex;align-items:center;gap:18px;width:100%;min-height:112px;text-align:left;background:linear-gradient(135deg,#1e1b17,#171512);border:1px solid #ffffff16;border-radius:17px;padding:18px;color:var(--text);transition:border-color .2s,background .2s,transform .2s,box-shadow .2s}
+@media(hover:hover) and (pointer:fine){.service:hover{border-color:#9b7652;transform:translateY(-3px);box-shadow:0 12px 30px #0004}}.service:active{transform:scale(.99)}.service.selected{background:linear-gradient(135deg,#30251b,#211a14);border-color:var(--gold);box-shadow:inset 0 0 0 1px #c19a7240,0 9px 24px #0003}
+.iconbox{width:62px;height:62px;flex:0 0 62px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#3a2d22,#262019);border:1px solid #806044;color:#dfbd98}
+.iconbox svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.svc-text{flex:1;min-width:0}.svc-name{font-size:15px;font-weight:700;display:block}.svc-note{display:block;color:var(--muted);font-size:12px;margin-top:4px}.svc-price{font-weight:800;color:#e7c8a7;white-space:nowrap;font-variant-numeric:tabular-nums}.tick{width:25px;height:25px;flex:0 0 25px;border:1px solid #8b6b4b;border-radius:8px;display:grid;place-items:center;color:#17110c;transition:.2s}.selected .tick{background:var(--gold);border-color:var(--gold)}
+.sticky-total{position:sticky;bottom:14px;margin-top:25px;background:rgba(33,28,23,.94);backdrop-filter:blur(14px);border:1px solid #765a40;border-radius:17px;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:15px;box-shadow:0 12px 40px #0008}
+.total-label{font-size:12px;color:var(--muted)}.total-label strong{display:block;font-size:16px;color:#f3e6d8;margin-top:3px}
+.booking-panel,.contact-panel{padding:clamp(24px,4vw,42px);border-radius:20px;background:radial-gradient(ellipse at top right,#4a352333,transparent 46%),linear-gradient(135deg,#262019,#171411);border:1px solid var(--line);box-shadow:0 18px 48px #0003}
+.booking-panel h2,.contact-panel h2{font:30px Georgia,serif;color:#ead5bf;margin:0 0 16px}
+.selected-list{display:grid;gap:8px}.selected-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #51402f;padding:10px 0}
+.placeholder{margin-top:28px;border:1px dashed #806044;background:#14110f;border-radius:15px;padding:24px;display:flex;gap:16px;align-items:center}
+.placeholder-icon{font-size:30px;color:var(--gold)}.placeholder strong{color:#ead5bf}.placeholder p{color:var(--muted);font-size:14px;line-height:1.5;margin:5px 0 0}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.contact-panel{min-height:225px;display:flex;flex-direction:column;align-items:flex-start}.contact-panel p{color:var(--muted);line-height:1.7;flex:1}
+footer{border-top:1px solid #ffffff16;padding:27px 0;color:var(--muted);font-size:12px;background:#0d0c0b}.foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+@media(max-width:900px){.shell{width:calc(100% - 36px)}.nav{height:74px}.navlinks button{padding:10px 12px;font-size:12px}.logo{font-size:23px}.hero-picture .hero-bg-img{object-position:60% center}}
+@media(max-width:700px){.shell{width:calc(100% - 30px)}.nav{height:68px}.navlinks{display:none}.navright .booktop{display:none}.logo{font-size:21px}.hero{min-height:790px;padding:54px 0 26px;border-radius:0 0 20px 20px}.hero>.shell{gap:34px}.hero-picture .hero-bg-img{object-position:center center;filter:brightness(.98) saturate(.78) contrast(1.08)}.hero-content{padding:4px 18px 0}.kicker{font-size:10px;letter-spacing:.21em}.hero h1{font-size:clamp(42px,11vw,61px);margin:18px 0 14px}.hero p{font-size:14px;line-height:1.7;margin-bottom:24px}.hero-actions{gap:9px}.hero-actions .btn{width:100%;min-height:47px}.home-points{grid-template-columns:1fr;gap:8px;padding-top:16px}.home-point{padding:12px 14px}.home-point-icon{width:34px;height:34px;flex-basis:34px}.content{padding:48px 0 100px}.services-grid,.contact-grid{grid-template-columns:1fr}.service{min-height:92px;padding:13px;gap:12px;border-radius:14px}.iconbox{width:52px;height:52px;flex-basis:52px;border-radius:15px}.iconbox svg{width:30px;height:30px}.svc-name{font-size:14px}.svc-price{font-size:13px}.sticky-total{bottom:78px;flex-direction:column;align-items:stretch;padding:14px}.sticky-total .btn{width:100%}.contact-panel{min-height:0}.mobile-nav{display:flex;position:fixed;z-index:30;bottom:max(9px,env(safe-area-inset-bottom));left:10px;right:10px;padding:7px;background:rgba(33,28,23,.96);border:1px solid #806044;border-radius:18px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);justify-content:space-around;box-shadow:0 8px 35px #0009}.mobile-nav button{border:0;background:none;color:#b9aaa0;font-size:10px;padding:8px 7px;border-radius:12px;display:grid;gap:4px;justify-items:center;min-width:61px;transition:background .2s,color .2s}.mobile-nav button.active{color:#f0d2b0;background:#c19a7218}.mobile-nav svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7}.foot{padding-bottom:62px}}
+@media(max-width:700px){.hero-backdrop:after{background:linear-gradient(180deg,#100f0d 0%,rgba(16,15,13,.72) 13%,rgba(16,15,13,.38) 39%,rgba(16,15,13,.44) 70%,#100f0d 100%),linear-gradient(90deg,rgba(16,15,13,.25),transparent 65%,rgba(16,15,13,.22))}.home-point:nth-child(1){animation-delay:.56s}.home-point:nth-child(2){animation-delay:.68s}.home-point:nth-child(3){animation-delay:.80s}}
+
+
+/* Desktop, tablet, Android Chrome and iOS Safari refinements */
+@media(min-width:1200px){.hero{min-height:clamp(720px,calc(100svh - 82px),920px)}.hero-picture .hero-bg-img{object-position:center 48%}}
+@media(min-width:701px) and (max-width:1024px){.shell{width:calc(100% - 44px)}.nav{gap:12px}.logo{font-size:22px}.navlinks button{padding-inline:11px}.navright{gap:8px}.hero{min-height:clamp(690px,calc(100svh - 74px),850px)}.hero h1{font-size:clamp(48px,7vw,72px)}.hero-picture .hero-bg-img{object-position:60% center}.home-points{gap:9px}.home-point{padding:14px 12px}}
+@media(max-width:700px){
+  .hero{min-height:max(760px,calc(100vh - 68px));padding:48px 0 calc(32px + env(safe-area-inset-bottom));}
+  .hero-picture .hero-bg-img{object-position:center center;filter:brightness(.98) saturate(.78) contrast(1.08)}
+  .hero-backdrop:after{background:linear-gradient(180deg,#100f0d 0%,rgba(16,15,13,.72) 12%,rgba(16,15,13,.30) 31%,rgba(16,15,13,.22) 54%,rgba(16,15,13,.46) 76%,#100f0d 100%),linear-gradient(90deg,rgba(16,15,13,.26),transparent 60%,rgba(16,15,13,.24))}
+  .hero-content{max-width:620px}
+  .hero h1{font-size:clamp(40px,10.5vw,60px);line-height:1.04}
+  .hero-actions .btn{min-height:50px;width:100%}
+  .mobile-nav{bottom:calc(8px + env(safe-area-inset-bottom));padding:7px 6px}
+  .mobile-nav button{min-height:48px;min-width:0;flex:1;padding:7px 4px}
+  .foot{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+@media(max-width:390px){.shell{width:calc(100% - 26px)}.logo{font-size:19px}.nav{gap:10px}.navright{gap:7px}.lang{padding-inline:9px}.hero h1{font-size:clamp(37px,10.2vw,48px)}.hero p{font-size:13px}.home-point{padding:11px 12px}.svc-price{font-size:12px}}
+@supports(height:100svh){.hero{min-height:clamp(680px,calc(100svh - 82px),900px)}@media(max-width:700px){.hero{min-height:max(760px,calc(100svh - 68px))}}}
+@supports(height:100dvh){@media(max-width:700px){.hero{min-height:max(760px,calc(100dvh - 68px))}.page{min-height:calc(100dvh - 150px)}}}
+@supports(-webkit-touch-callout:none){html{scroll-padding-top:calc(100px + env(safe-area-inset-top))}header{-webkit-backdrop-filter:blur(18px)}.mobile-nav{-webkit-backdrop-filter:blur(18px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.intro-play *,.intro-play *::before,.intro-play *::after{animation:none!important;transition:none!important;filter:none!important;transform:none!important}.page{animation:none!important}.btn,.navlinks button,.service{transition:none!important}}
+
+</style></head>
+<body>
+<header><div class="shell nav">
+<a class="logo" href="#" onclick="go('home');return false">ELEGANCE<small>BARBER SHOP</small></a>
+<nav class="navlinks" aria-label="Навигация">
+<button type="button" class="active" data-go="home" data-t="home">Главная</button><button type="button" data-go="services" data-t="services">Услуги</button><button type="button" data-go="booking" data-t="booking">Запись</button><button type="button" data-go="contacts" data-t="contacts">Контакты</button>
+</nav>
+<div class="navright"><select class="lang" id="lang"><option value="ru">RU</option><option value="kk">ҚАЗ</option><option value="en">EN</option></select><button type="button" class="btn booktop" onclick="go('booking')" data-t="bookNow">Записаться ↗</button></div>
+</div></header>
+<main>
+<section class="page active" id="page-home">
+<div class="hero">
+  <div class="hero-backdrop" aria-hidden="true"><picture class="hero-picture"><source media="(max-width: 700px)" srcset="assets/elegance-background-mobile-v10.webp" type="image/webp"><img class="hero-bg-img" src="assets/elegance-background-v10.webp" alt="" width="1672" height="941" fetchpriority="high" decoding="async"></picture></div>
+  <div class="shell">
+    <div class="hero-content">
+      <div class="kicker" data-t="tagline">ELEGANCE BARBER SHOP · ASTANA</div>
+      <h1 data-t="heroTitle">ТВОЙ СТИЛЬ.<br>ТВОИ ПРАВИЛА.</h1>
+      <p data-t="heroText">Больше, чем просто стрижка. Традиции барберского мастерства и точность современных техник — в ELEGANCE.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn" onclick="go('services')" data-t="viewServices">Посмотреть услуги ↓</button>
+        <a class="btn dark" href="https://wa.me/77087087225" target="_blank" rel="noopener" data-t="whatsapp">Написать в WhatsApp ↗</a>
+      </div>
+    </div>
+<div class="home-points" aria-label="Преимущества">
+      <div class="home-point"><span class="home-point-icon">✦</span><span><strong data-t="pointOne">Внимание к деталям</strong><span data-t="pointOneDesc">Точность в каждой линии</span></span></div>
+      <div class="home-point"><span class="home-point-icon">⌁</span><span><strong data-t="pointTwo">Твой стиль</strong><span data-t="pointTwoDesc">Подход под твой образ</span></span></div>
+      <div class="home-point"><span class="home-point-icon">↗</span><span><strong data-t="pointThree">Удобная запись</strong><span data-t="pointThreeDesc">Быстро свяжись с мастером</span></span></div>
+    </div>
+  </div>
+</div>
+</section>
+<section class="page" id="page-services"><div class="shell content">
+<div class="heading"><span class="kicker" data-t="priceTag">ПРАЙС ELEGANCE</span><h1 data-t="servicesTitle">Услуги и цены</h1><p data-t="servicesDesc">Выберите одну или несколько услуг. Стоимость обновится автоматически.</p></div>
+<div class="services-grid" id="servicesGrid"></div>
+<div class="sticky-total"><div class="total-label" id="totalLabel">Выбрано услуг: 0<strong>Итого: 0 ₸</strong></div><button type="button" class="btn" onclick="go('booking')" data-t="continue">Перейти к записи ↗</button></div>
+</div></section>
+<section class="page" id="page-booking"><div class="shell content">
+<div class="heading"><span class="kicker" data-t="bookingTag">ВАШ ВИЗИТ</span><h1 data-t="bookingTitle">Онлайн-запись</h1><p data-t="bookingDesc">Проверьте выбранные услуги перед следующим этапом.</p></div>
+<div class="booking-panel"><h2 data-t="selectedServices">Выбранные услуги</h2><div id="bookingList"></div>
+<div class="placeholder"><div class="placeholder-icon">◷</div><div><strong data-t="schedule">Дата, время и мастер</strong><p data-t="scheduleDesc">Добавьте через админ-панель. После настройки здесь появятся мастера и свободное время для записи.</p></div></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><button type="button" class="btn dark" onclick="go('services')" data-t="change">Изменить услуги</button><a class="btn" href="https://wa.me/77087087225" target="_blank" rel="noopener" data-t="ask">Уточнить в WhatsApp ↗</a></div>
+</div></div></section>
+<section class="page" id="page-contacts"><div class="shell content"><div class="heading"><span class="kicker" data-t="contactTag">БУДЕМ НА СВЯЗИ</span><h1 data-t="contactsTitle">Контакты</h1></div>
+<div class="contact-grid"><div class="contact-panel"><h2>WhatsApp</h2><p data-t="contactText">Напишите нам, чтобы уточнить детали или задать вопрос.</p><a class="btn" href="https://wa.me/77087087225" target="_blank" rel="noopener">+7 708 708 72 25 ↗</a></div><div class="contact-panel"><h2>Instagram</h2><p data-t="instaText">Следите за работами и новостями ELEGANCE.</p><span style="color:var(--muted)" data-t="instaLater">Ссылка будет добавлена владельцем.</span></div></div>
+</div></section>
+</main>
+<nav class="mobile-nav" aria-label="Мобильная навигация">
+<button type="button" class="active" data-go="home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H5V10m5 10v-6h4v6"/></svg><span data-t="home">Главная</span></button>
+<button type="button" data-go="services"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg><span data-t="services">Услуги</span></button>
+<button type="button" data-go="booking"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span data-t="booking">Запись</span></button>
+<button type="button" data-go="contacts"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.4L3 21l2.1-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg><span data-t="contacts">Контакты</span></button>
+</nav>
+<footer><div class="shell foot"><strong style="font:18px Georgia;color:#e3c7a9;letter-spacing:.12em">ELEGANCE</strong><span>© <span id="year"></span> ELEGANCE BARBER SHOP</span><span data-t="footer">Стиль · Уход · Уверенность</span></div></footer>
+<script>
+const svg={
+hair:'<svg viewBox="0 0 32 32"><path d="M7 24c-2-5-1-12 4-16 4-3 10-3 14 1 3 4 2 10 0 15H7Z"/><path d="M9 14c4 1 7-1 9-5 2 4 5 5 8 5M12 20h.1M20 20h.1M13 25c2 2 5 2 7 0"/></svg>',
+child:'<svg viewBox="0 0 32 32"><path d="M7 24c-1-5 0-12 4-16 4-3 9-3 13 1 3 4 3 10 1 15"/><path d="M10 13c4 2 8 1 12-2M12 19h.1M20 19h.1M13 24c2 2 5 2 7 0"/></svg>',
+beard:'<svg viewBox="0 0 32 32"><path d="M9 7c4-3 10-3 14 0l2 8-2 9-7 5-7-5-2-9z"/><path d="M10 16c2 2 4 1 6-1 2 2 4 3 7 1M12 21c2 4 6 4 8 0"/></svg>',
+clipper:'<svg viewBox="0 0 32 32"><rect x="9" y="5" width="14" height="22" rx="3" transform="rotate(25 16 16)"/><path d="m12 9 8 4m-10 1 8 4m-4 4 4 2m-1-17 2-3m3 7 3-2"/></svg>',
+style:'<svg viewBox="0 0 32 32"><path d="M6 23c1-8 5-14 12-16 5 0 8 4 8 8 0 5-4 8-9 8H6Z"/><path d="M8 23c2 4 6 5 10 3m-5-11c2-3 5-4 8-3"/></svg>',
+wax:'<svg viewBox="0 0 32 32"><path d="M8 13h16l-2 14H10L8 13Zm-1 0 2-4h14l2 4M16 9V5m0 0 4 2"/><path d="M12 18h8m-7 4h6"/></svg>',
+perm:'<svg viewBox="0 0 32 32"><path d="M7 24c-2-6 0-13 5-17 5-3 12-1 14 4 2 4 1 9-2 13"/><path d="M10 11c3-3 5 3 8 0s5 2 7 0M9 17c3-3 5 3 8 0s5 2 7 0M12 23c2-2 4 2 7 0"/></svg>',
+tone:'<svg viewBox="0 0 32 32"><path d="M5 15c2-6 7-9 11-9s9 3 11 9c-3 2-6 3-11 3s-8-1-11-3Z"/><path d="M7 16c1 6 4 8 9 8s8-2 9-8M11 14h.1M21 14h.1"/></svg>'
+};
+const items=[
+['hair',10000,'Мужская стрижка','Ерлер шаш қиюы','Men’s haircut'],
+['child',5000,'Детская стрижка','Балалар шаш қиюы','Kids’ haircut','До 13 лет','13 жасқа дейін','Up to 13 years'],
+['beard',4000,'Коррекция бороды','Сақалды түзету','Beard trim'],
+['clipper',5000,'Стрижка под насадку','Саптамамен шаш қию','Clipper cut'],
+['style',2000,'Укладка','Шаш сәндеу','Hair styling'],
+['wax',2000,'Восковые процедуры','Балауыз процедуралары','Waxing'],
+['perm',25000,'Химическая завивка','Химиялық бұйралау','Perm'],
+['tone',10000,'Тонировка','Тонировка','Toning']
+];
+const words={
+ru:{home:'Главная',services:'Услуги',booking:'Запись',contacts:'Контакты',bookNow:'Записаться ↗',tagline:'ELEGANCE BARBER SHOP · ASTANA',heroTitle:'ТВОЙ СТИЛЬ.<br>ТВОИ ПРАВИЛА.',heroText:'Больше, чем просто стрижка. Традиции барберского мастерства и точность современных техник — в ELEGANCE.',viewServices:'Посмотреть услуги ↓',whatsapp:'Написать в WhatsApp ↗',priceTag:'ПРАЙС ELEGANCE',servicesTitle:'Услуги и цены',servicesDesc:'Выберите одну или несколько услуг. Стоимость обновится автоматически.',continue:'Перейти к записи ↗',bookingTag:'ВАШ ВИЗИТ',bookingTitle:'Онлайн-запись',bookingDesc:'Проверьте выбранные услуги перед следующим этапом.',selectedServices:'Выбранные услуги',schedule:'Дата, время и мастер',scheduleDesc:'Добавьте через админ-панель. После настройки здесь появятся мастера и свободное время для записи.',change:'Изменить услуги',ask:'Уточнить в WhatsApp ↗',contactTag:'БУДЕМ НА СВЯЗИ',contactsTitle:'Контакты',contactText:'Напишите нам, чтобы уточнить детали или задать вопрос.',instaText:'Следите за работами и новостями ELEGANCE.',instaLater:'Ссылка будет добавлена владельцем.',footer:'Стиль · Уход · Уверенность',count:'Выбрано услуг:',sum:'Итого:',empty:'Вы ещё не выбрали услуги.',photoStamp:'МАСТЕРСТВО В ДЕТАЛЯХ',photoCaption:'Искусство точной работы',pointOne:'Внимание к деталям',pointOneDesc:'Точность в каждой линии',pointTwo:'Твой стиль',pointTwoDesc:'Подход под твой образ',pointThree:'Удобная запись',pointThreeDesc:'Быстро свяжись с мастером'},
+kk:{home:'Басты бет',services:'Қызметтер',booking:'Жазылу',contacts:'Байланыс',bookNow:'Жазылу ↗',tagline:'ELEGANCE BARBER SHOP · ASTANA',heroTitle:'СЕНІҢ СТИЛІҢ.<br>СЕНІҢ ЕРЕЖЕҢ.',heroText:'Бұл жай ғана шаш қию емес. Барберлік шеберлік дәстүрі мен заманауи дәлдік — ELEGANCE дүкенінде.',viewServices:'Қызметтерді көру ↓',whatsapp:'WhatsApp-қа жазу ↗',priceTag:'ELEGANCE ПРАЙСЫ',servicesTitle:'Қызметтер мен бағалар',servicesDesc:'Бір немесе бірнеше қызметті таңдаңыз. Жалпы сома автоматты түрде жаңарады.',continue:'Жазылуға өту ↗',bookingTag:'СІЗДІҢ КЕЛУІҢІЗ',bookingTitle:'Онлайн жазылу',bookingDesc:'Келесі қадам алдында таңдаған қызметтеріңізді тексеріңіз.',selectedServices:'Таңдалған қызметтер',schedule:'Күні, уақыты және шебер',scheduleDesc:'Әкімші панелі арқылы қосылады. Баптаудан кейін мұнда шеберлер мен бос уақыт көрсетіледі.',change:'Қызметтерді өзгерту',ask:'WhatsApp арқылы сұрау ↗',contactTag:'БАЙЛАНЫСТА БОЛАЙЫҚ',contactsTitle:'Байланыс',contactText:'Толық ақпарат алу немесе сұрақ қою үшін бізге жазыңыз.',instaText:'ELEGANCE жұмыстары мен жаңалықтарын бақылаңыз.',instaLater:'Сілтемені иесі қосады.',footer:'Стиль · Күтім · Сенімділік',count:'Таңдалған қызметтер:',sum:'Барлығы:',empty:'Әзірге қызмет таңдалмады.',photoStamp:'ӘР БӨЛШЕКТЕГІ ШЕБЕРЛІК',photoCaption:'Дәл жұмыстың өнері',pointOne:'Бөлшектерге назар',pointOneDesc:'Әр сызықтағы дәлдік',pointTwo:'Сенің стилің',pointTwoDesc:'Бейнеңе сай тәсіл',pointThree:'Ыңғайлы жазылу',pointThreeDesc:'Шебермен тез байланыс'},
+en:{home:'Home',services:'Services',booking:'Book now',contacts:'Contacts',bookNow:'Book appointment ↗',tagline:'ELEGANCE BARBER SHOP · ASTANA',heroTitle:'REFINE YOUR IMAGE.<br>MASTER YOUR STYLE.',heroText:'More than just a haircut. Traditional barbering craftsmanship meets modern precision at ELEGANCE.',viewServices:'View services ↓',whatsapp:'Message on WhatsApp ↗',priceTag:'ELEGANCE PRICE LIST',servicesTitle:'Services & prices',servicesDesc:'Choose one or more services. The total updates automatically.',continue:'Continue to booking ↗',bookingTag:'YOUR VISIT',bookingTitle:'Online booking',bookingDesc:'Review your selected services before the next step.',selectedServices:'Selected services',schedule:'Date, time & barber',scheduleDesc:'To be added through the admin panel. Barbers and available time slots will appear here after setup.',change:'Change services',ask:'Ask on WhatsApp ↗',contactTag:'STAY IN TOUCH',contactsTitle:'Contacts',contactText:'Message us if you have questions or need more information.',instaText:'Follow ELEGANCE for work and updates.',instaLater:'The owner will add the link.',footer:'Style · Care · Confidence',count:'Services selected:',sum:'Total:',empty:'You have not selected any services yet.',photoStamp:'CRAFT IN EVERY DETAIL',photoCaption:'The art of precision',pointOne:'Attention to detail',pointOneDesc:'Precision in every line',pointTwo:'Your style',pointTwoDesc:'A look tailored to you',pointThree:'Easy booking',pointThreeDesc:'Get in touch with your barber'}
+};
+let language='ru',selected=new Set();const $=s=>document.querySelector(s);
+const format=n=>new Intl.NumberFormat(language==='en'?'en-US':'ru-RU').format(n)+' ₸';
+function prefersReducedMotion(){return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;}
+function playIntro(){if(prefersReducedMotion())return;document.body.classList.remove('intro-play');void document.body.offsetWidth;document.body.classList.add('intro-play');}
+function go(page){
+  const allowed=['home','services','booking','contacts'];
+  if(!allowed.includes(page))return;
+  const target=document.getElementById('page-'+page);
+  if(!target)return;
+  document.querySelectorAll('.page').forEach(p=>{const active=p===target;p.classList.toggle('active',active);p.setAttribute('aria-hidden',String(!active));});
+  document.querySelectorAll('[data-go]').forEach(b=>{const active=b.dataset.go===page;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false');});
+  if(page==='booking')renderBooking();
+  window.scrollTo({top:0,behavior:prefersReducedMotion()?'auto':'smooth'});
+  if(page==='home')playIntro();
+  if(location.hash!=='#'+page)history.replaceState(null,'','#'+page);
+}
+document.addEventListener('click',event=>{const navButton=event.target.closest('[data-go]');if(navButton){event.preventDefault();go(navButton.dataset.go);}});
+window.addEventListener('hashchange',()=>{const page=location.hash.slice(1);if(['home','services','booking','contacts'].includes(page))go(page);});
+function renderServices(){const w=words[language];$('#servicesGrid').innerHTML=items.map((s,i)=>{let on=selected.has(i);return `<button class="service ${on?'selected':''}" data-id="${i}" aria-pressed="${on}"><span class="iconbox">${svg[s[0]]}</span><span class="svc-text"><span class="svc-name">${s[language==='ru'?2:language==='kk'?3:4]}</span>${s.length>5?`<span class="svc-note">${s[language==='ru'?5:language==='kk'?6:7]}</span>`:''}</span><span class="svc-price">${format(s[1])}</span><span class="tick">${on?'✓':''}</span></button>`}).join('');
+document.querySelectorAll('.service').forEach(b=>b.addEventListener('click',()=>{let i=+b.dataset.id;selected.has(i)?selected.delete(i):selected.add(i);renderServices();}));
+const sum=[...selected].reduce((a,i)=>a+items[i][1],0);$('#totalLabel').innerHTML=`${w.count} ${selected.size}<strong>${w.sum} ${format(sum)}</strong>`;}
+function renderBooking(){const w=words[language],picked=[...selected];if(!picked.length){$('#bookingList').innerHTML=`<p style="color:var(--muted)">${w.empty}</p>`;return;}let sum=0;$('#bookingList').innerHTML=picked.map(i=>{let s=items[i];sum+=s[1];return `<div class="selected-row"><span>${s[language==='ru'?2:language==='kk'?3:4]}</span><strong style="color:#e7c8a7;white-space:nowrap">${format(s[1])}</strong></div>`}).join('')+`<div class="selected-row" style="border:0;font-weight:700"><span>${w.sum}</span><strong>${format(sum)}</strong></div>`;}
+function render(){let w=words[language];document.documentElement.lang=language;document.querySelectorAll('[data-t]').forEach(el=>{let k=el.dataset.t;if(w[k]){if(k==='heroTitle')el.innerHTML=w[k];else el.textContent=w[k];}});renderServices();renderBooking();}
+$('#lang').addEventListener('change',e=>{language=e.target.value;render()});$('#year').textContent=new Date().getFullYear();render();document.querySelectorAll('.page').forEach(p=>p.setAttribute('aria-hidden',String(!p.classList.contains('active'))));const initialPage=['home','services','booking','contacts'].includes(location.hash.slice(1))?location.hash.slice(1):'home';if(initialPage!=='home')go(initialPage);requestAnimationFrame(()=>requestAnimationFrame(playIntro));
+</script></body></html>
